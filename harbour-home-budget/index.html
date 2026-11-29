@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harbour Home Budget — a Hong Kong family budget</title>
+<meta name="description" content="Harbour Home Budget: a working household budget for a Hong Kong family of four — dashboard, transactions, budgets, savings goals, reports and a 50/30/20 planner. All offline, all figures in HKD.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">⚓ Harbour Home Budget<small>The Harbour Family · 2 adults + 2 children · Hong Kong</small></div>
+  <div class="month-pill" id="month-pill">November 2026 · HKD</div>
+</header>
+<nav aria-label="Main navigation">
+  <ul>
+    <li><a href="#/dashboard" data-route="dashboard">Dashboard</a></li>
+    <li><a href="#/transactions" data-route="transactions">Transactions</a></li>
+    <li><a href="#/budgets" data-route="budgets">Budgets</a></li>
+    <li><a href="#/goals" data-route="goals">Goals</a></li>
+    <li><a href="#/reports" data-route="reports">Reports</a></li>
+    <li><a href="#/planner" data-route="planner">50/30/20 Planner</a></li>
+  </ul>
+</nav>
+<main id="view" aria-live="polite"></main>
+<footer>Harbour Home Budget — made for one Hong Kong household. Figures are the family&rsquo;s own November 2026 budget; nothing leaves this browser. Data is stored only on this device — use Reset on the Dashboard to start over.</footer>
+<script type="module" src="main.js"></script>
+</body>
+</html>
