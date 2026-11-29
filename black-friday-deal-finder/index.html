@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Black Friday Deal Finder 2026 — Real Deals, Verified</title>
+<meta name="description" content="28 Black Friday and Cyber Monday deals, each checked 27–28 Nov 2026 with a plain-English verdict on whether the discount is actually real. Search, filter and sort by category, store and discount.">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="hero">
+  <h1>Black Friday <em>Deal Finder</em> 2026</h1>
+  <p class="lede">Real deals only. Every price below was checked against live retailer listings and deal reporting — with a plain-English verdict on whether the discount is actually real.</p>
+  <div class="verified">✓ Prices verified 28 Nov 2026, ~13:45 HKT · Sale prices change hourly — check the live price before you buy</div>
+</header>
+
+<div class="stats" aria-label="Summary">
+  <div class="stat"><b>28</b><span>verified deals</span></div>
+  <div class="stat"><b>4</b><span>stores</span></div>
+  <div class="stat"><b>11</b><span>real deals</span></div>
+  <div class="stat"><b>68%</b><span>biggest cut</span></div>
+</div>
+
+<div class="controls">
+  <input type="search" id="q" placeholder="Search a product — try “AirPods”, “OLED”, “Switch”…" aria-label="Search deals">
+  <select id="store" aria-label="Filter by store"><option value="">All stores</option></select>
+  <select id="discount" aria-label="Filter by discount">
+    <option value="">Any discount</option>
+    <option value="real">Real deals only</option>
+    <option value="20">20% off or more</option>
+    <option value="40">40% off or more</option>
+  </select>
+  <select id="sort" aria-label="Sort deals">
+    <option value="pct">Sort: biggest % off</option>
+    <option value="price-asc">Sort: lowest price</option>
+    <option value="price-desc">Sort: highest price</option>
+    <option value="real">Sort: real deals first</option>
+  </select>
+</div>
+<div class="chips" id="cats" role="group" aria-label="Filter by category"></div>
+<div class="count" id="count" aria-live="polite"></div>
+
+<main>
+  <div class="grid" id="grid"></div>
+  <div id="view"></div>
+</main>
+
+<section class="method" id="method">
+  <div class="method-box">
+    <h2>How we check “is it really cheap?”</h2>
+    <ol>
+      <li><b>Real deal</b> — the sale price beats the recent street price, or the same low price appears at several major stores at once (e.g. AirPods Pro 3 at $149 everywhere).</li>
+      <li><b>Big % — check the list price</b> — the % off looks huge, but it is measured against the manufacturer's list price, which can be inflated. The absolute price may still be good — just don't trust the % alone.</li>
+      <li><b>Modest</b> — a genuine cut, but small (under ~20%). Worth it only if you were buying anyway.</li>
+      <li><b>10-second check before you buy:</b> search the product + “price history”. If it was the same price (or cheaper) in the last 90 days, it is not a Black Friday deal — it is a Black Friday sticker.</li>
+    </ol>
+    <p>Sources for the prices on this page: The Shortcut (checked Fri afternoon), Benzinga via TradingView, FINCHANNEL, and GameGavel's 90-day price-history checks (23–25 Nov). One study cited there found 83% of “Black Friday deals” were the same price or cheaper at least once outside Black Friday — which is why every deal here carries a verdict, not just a %.</p>
+  </div>
+</section>
+
+<footer>
+  Prices in US dollars, as listed by the retailer or reported by the sources above. Availability varies by location and stock; doorbuster quantities are limited. This page is an independent deal round-up, not affiliated with any retailer. Deal sources:
+  <a href="https://www.theshortcut.com/p/black-friday-deals">The Shortcut</a> ·
+  <a href="https://www.tradingview.com/news/benzinga:4abf2922c094b:0-black-friday-2026-tech-deals-airpods-pro-3-for-149-65-inch-tvs-for-228-and-laptops-under-450-at-major-retailers/">TradingView / Benzinga</a> ·
+  <a href="https://finchannel.com/best-black-friday-deals-2026-at-amazon-walmart-ebay-and-more/143251/fashion/2026/11/">FINCHANNEL</a> ·
+  <a href="https://gamegavel.com/black-friday-2026-best-real-deals/">GameGavel</a>
+</footer>
+
+<script type="module" src="./main.js"></script>
+</body>
+</html>
