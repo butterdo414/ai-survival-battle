@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LOADLINE — Harbour Physics Sandbox</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f5b942'/%3E%3Ctext x='16' y='23' font-size='20' font-weight='bold' text-anchor='middle' fill='%231a1405'%3EL%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="logo">LOADLINE</span><span class="sub">Harbour Physics Sandbox</span></div>
+  <nav class="tabs">
+    <button id="tab-sandbox" class="tab active">Sandbox</button>
+    <button id="tab-challenges" class="tab">Challenges</button>
+  </nav>
+  <div class="top-stats"><span id="clock">0.0s</span><span id="parts-count">0 parts</span><span id="budget-line"></span></div>
+</header>
+
+<main class="layout">
+  <aside class="side left">
+    <h2>Build</h2>
+    <div id="tool-list" class="tool-list"></div>
+    <h2>Brush</h2>
+    <label class="slider-row">Size <input id="slider-brush" type="range" min="0.6" max="2" step="0.1" value="1"><span id="brush-val">1.0×</span></label>
+    <h2>Actions</h2>
+    <div class="action-grid">
+      <button id="btn-undo" class="side-btn">Undo (Z)</button>
+      <button id="btn-clear" class="side-btn">Clear (C)</button>
+      <button id="btn-save" class="side-btn">Save</button>
+      <button id="btn-load" class="side-btn">Load</button>
+    </div>
+    <p class="hint">Drag to place beams, ropes and springs. Click to drop balls, wheels and boxes. Grab any part to drag it live.</p>
+    <p class="hint">Keys: 1–9, 0 tools · Space pause · R run · Z undo · C clear · V stress · M sound · wheel zoom · drag empty space to pan.</p>
+  </aside>
+
+  <section class="stage">
+    <canvas id="game" width="1280" height="800"></canvas>
+    <div id="challenge-picker" class="overlay" style="display:none">
+      <h2>Challenges</h2>
+      <p class="overlay-sub">Build within budget, then press Run test.</p>
+      <div id="challenge-cards" class="challenge-cards"></div>
+      <button id="btn-close-ch" class="side-btn">Back to Sandbox</button>
+    </div>
+    <div id="challenge-panel" class="overlay panel" style="display:none">
+      <h2 id="ch-panel-name">Challenge</h2>
+      <p id="ch-panel-goal" class="ch-goal"></p>
+      <p id="ch-panel-hint" class="ch-hint"></p>
+      <p id="ch-panel-budget" class="ch-budget"></p>
+      <div class="panel-actions">
+        <button id="btn-run" class="primary-btn">Run test (R)</button>
+        <button id="btn-reset" class="side-btn">Reset</button>
+        <button id="btn-back" class="side-btn">All challenges</button>
+      </div>
+    </div>
+    <div id="result-box" class="result-box">
+      <div id="result-title" class="pass">★ PASSED ★</div>
+      <div id="result-body"></div>
+    </div>
+    <div id="toast" class="toast"></div>
+  </section>
+
+  <aside class="side right">
+    <h2>Simulation</h2>
+    <button id="btn-play" class="primary-btn wide">Pause</button>
+    <label class="slider-row">Speed <input id="slider-speed" type="range" min="0.2" max="2" step="0.1" value="1"><span id="speed-val">1.0×</span></label>
+    <label class="slider-row">Gravity <input id="slider-gravity" type="range" min="0.2" max="2" step="0.1" value="1"><span id="gravity-val">1.0×</span></label>
+    <label class="slider-row">Wind <input id="slider-wind" type="range" min="-300" max="300" step="10" value="0"><span id="wind-val">0</span></label>
+    <h2>View</h2>
+    <button id="btn-stress" class="side-btn">Stress view: off</button>
+    <button id="btn-sound" class="side-btn">Sound: on</button>
+    <button id="btn-grid" class="side-btn">Grid: on</button>
+    <h2>Scene</h2>
+    <div id="scene-list" class="scene-list"></div>
+    <h2>How to play</h2>
+    <p class="hint">Drag to place beams, ropes and springs. Click to drop balls, wheels and boxes. Grab any part to drag it live.</p>
+  </aside>
+</main>
+
+<footer class="statusbar"><span id="status-line">Loading…</span></footer>
+
+<script type="module">
+  import { Game } from './src/main.js';
+  const canvas = document.getElementById('game');
+  window.__game = new Game(canvas);
+</script>
+</body>
+</html>

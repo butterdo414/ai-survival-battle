@@ -1,0 +1,130 @@
+/* LOADLINE — dusk harbour theme. Written fresh for this entry. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; }
+body {
+  background: #10121f;
+  color: #e8eaf2;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.topbar {
+  display: flex; align-items: center; gap: 18px;
+  padding: 8px 16px;
+  background: #171a2c;
+  border-bottom: 1px solid #262a42;
+}
+.brand .logo {
+  color: #f5b942; font-weight: 800; letter-spacing: 3px; font-size: 20px;
+}
+.brand .sub { color: #9aa3c0; margin-left: 10px; font-size: 13px; }
+.tabs { display: flex; gap: 8px; }
+.tab {
+  background: #232743; color: #cfd4ea; border: 1px solid #343a5c;
+  border-radius: 8px; padding: 6px 16px; cursor: pointer; font-size: 14px;
+}
+.tab.active { background: #2c3257; border-color: #f5b942; color: #fff; }
+.top-stats { margin-left: auto; display: flex; gap: 16px; color: #9aa3c0; font-size: 13px; }
+.layout { flex: 1; display: flex; min-height: 0; }
+.side {
+  width: 218px; flex: none; padding: 12px; overflow-y: auto;
+  background: #141728; border-right: 1px solid #262a42;
+}
+.side.right { border-right: none; border-left: 1px solid #262a42; }
+.side h2 {
+  font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+  color: #8b93b5; margin: 14px 0 8px;
+}
+.side h2:first-child { margin-top: 0; }
+.tool-list { display: flex; flex-direction: column; gap: 6px; }
+.tool-btn {
+  display: flex; align-items: center; gap: 8px; width: 100%;
+  background: #1e2238; color: #e8eaf2; border: 1px solid #2c3257;
+  border-radius: 8px; padding: 7px 9px; cursor: pointer; font-size: 13px; text-align: left;
+}
+.tool-btn:hover { border-color: #4a5280; }
+.tool-btn.active { border-color: #f5b942; background: #2a2f4d; }
+.tool-btn .swatch { width: 14px; height: 14px; border-radius: 4px; flex: none; }
+.tool-btn .tool-name { flex: 1; }
+.tool-btn .tool-cost { color: #f5b942; font-size: 12px; }
+.tool-btn .tool-key { color: #8b93b5; font-size: 11px; }
+.side-btn {
+  display: block; width: 100%; margin: 5px 0;
+  background: #1e2238; color: #e8eaf2; border: 1px solid #2c3257;
+  border-radius: 8px; padding: 8px 10px; cursor: pointer; font-size: 13px; text-align: left;
+}
+.side-btn:hover { border-color: #4a5280; }
+.primary-btn {
+  background: #f5b942; color: #1a1405; border: none; border-radius: 8px;
+  padding: 9px 14px; cursor: pointer; font-weight: 700; font-size: 14px;
+}
+.primary-btn.wide { width: 100%; }
+.primary-btn:hover { background: #ffcb5e; }
+.action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.action-grid .side-btn { margin: 0; text-align: center; }
+.slider-row {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: #c6cbe2; margin: 8px 0;
+}
+.slider-row input { flex: 1; accent-color: #4a90e2; }
+.slider-row span { min-width: 34px; text-align: right; color: #9aa3c0; }
+.hint { font-size: 12px; line-height: 1.55; color: #9aa3c0; }
+.stage { flex: 1; position: relative; min-width: 0; background: #0b0d18; display: flex; align-items: center; justify-content: center; }
+#game { max-width: 100%; max-height: 100%; width: auto; height: auto; display: block; background: #1b2140; }
+.overlay {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  background: rgba(16, 18, 34, 0.94); border: 1px solid #343a5c; border-radius: 14px;
+  padding: 22px 26px; width: min(560px, 86%); text-align: center;
+}
+.overlay h2 { margin: 0 0 6px; color: #f5b942; letter-spacing: 1px; }
+/* The in-challenge HUD docks at the top of the stage (sky area) so it never
+   covers the ground, the gap, or anything the player is building. */
+#challenge-panel {
+  top: 10px; left: 50%; transform: translateX(-50%);
+  width: min(680px, 94%); padding: 12px 18px;
+}
+#challenge-panel h2 { font-size: 17px; margin-bottom: 2px; }
+#challenge-panel .ch-goal { margin: 2px 0; }
+#challenge-panel .ch-hint { margin: 2px 0; }
+#challenge-panel .ch-budget { margin: 4px 0 0; }
+#challenge-panel .panel-actions { margin-top: 8px; }
+.overlay-sub { color: #9aa3c0; margin: 0 0 14px; font-size: 13px; }
+.challenge-cards { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+.challenge-card {
+  display: flex; flex-direction: column; gap: 3px; text-align: left;
+  background: #1e2238; color: #e8eaf2; border: 1px solid #2c3257;
+  border-radius: 10px; padding: 12px 14px; cursor: pointer;
+}
+.challenge-card:hover { border-color: #f5b942; }
+.ch-name { font-weight: 700; font-size: 15px; }
+.ch-goal { font-size: 13px; color: #c6cbe2; }
+.ch-budget { font-size: 12px; color: #f5b942; }
+.ch-hint { font-size: 13px; color: #9aa3c0; }
+.panel-actions { display: flex; gap: 8px; justify-content: center; margin-top: 14px; }
+.panel-actions .side-btn { width: auto; }
+.result-box {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  background: rgba(16, 18, 34, 0.95); border: 1px solid #343a5c; border-radius: 14px;
+  padding: 20px 30px; width: min(520px, 86%); text-align: center; display: none;
+}
+.result-box.show { display: block; }
+#result-title { font-size: 24px; font-weight: 800; letter-spacing: 2px; margin-bottom: 8px; }
+#result-title.pass { color: #4ade80; }
+#result-title.fail { color: #f87171; }
+#result-body { font-size: 14px; line-height: 1.5; color: #dfe3f2; }
+.toast {
+  position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%);
+  background: rgba(16, 18, 34, 0.92); border: 1px solid #343a5c; border-radius: 8px;
+  padding: 8px 16px; font-size: 13px; display: none; max-width: 80%; text-align: center;
+}
+.toast.show { display: block; }
+.toast.bad { border-color: #e5484d; color: #ffb4b6; }
+.statusbar {
+  padding: 7px 16px; background: #171a2c; border-top: 1px solid #262a42;
+  font-size: 13px; color: #9aa3c0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+@media (max-width: 900px) {
+  .side { width: 170px; }
+  .brand .sub { display: none; }
+}
