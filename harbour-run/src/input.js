@@ -50,8 +50,8 @@ export function createInput(canvas, actions) {
     const rect = canvas.getBoundingClientRect();
     const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
     const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
-    input.pointerRoll = Math.max(-1, Math.min(1, nx * 1.4));
-    input.pointerPitch = Math.max(-1, Math.min(1, -ny * 1.2));
+    input.pointerRoll = Math.max(-1, Math.min(1, nx * 1.0));
+    input.pointerPitch = Math.max(-1, Math.min(1, -ny * 0.9));
     input.pointerActive = true;
     input.pointerT = performance.now();
     recompute();

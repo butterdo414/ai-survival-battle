@@ -319,6 +319,27 @@ function drawRunway(ctx, cam) {
       ctx.fill();
     }
   }
+  // Runway beacon: a tall light column over the threshold, so the runway
+  // can be found from kilometres away on the return leg.
+  const beamBase = project(cam, 0, RUNWAY.surface, 300);
+  const beamTop = project(cam, 0, 520, 300);
+  if (beamBase && beamTop) {
+    ctx.save();
+    ctx.strokeStyle = 'rgba(120, 255, 170, 0.85)';
+    ctx.lineWidth = clamp(900 / beamTop.d, 2, 8);
+    ctx.shadowColor = '#39e6a3';
+    ctx.shadowBlur = 18;
+    ctx.beginPath();
+    ctx.moveTo(beamBase.x, beamBase.y);
+    ctx.lineTo(beamTop.x, beamTop.y);
+    ctx.stroke();
+    const pulse = 5 + 2.5 * Math.sin(performance.now() / 300);
+    ctx.fillStyle = '#b8ffdd';
+    ctx.beginPath();
+    ctx.arc(beamTop.x, beamTop.y, clamp(pulse + 260 / beamTop.d, 3, 10), 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
 }
 
 // --- Slalom rings: glowing circles facing the pilot ------------------------
@@ -420,9 +441,15 @@ export function drawPlane(ctx, state) {
   ctx.quadraticCurveTo(-20, -40, 0, -64);
   ctx.closePath();
   ctx.fill();
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
   // Teal cheatline stripe.
   ctx.fillStyle = '#0f766e';
   ctx.fillRect(-16, -6, 32, 7);
+  // Amber pinstripe below the cheatline.
+  ctx.fillStyle = '#f59e0b';
+  ctx.fillRect(-14, 4, 28, 3);
   // Cockpit windows.
   ctx.fillStyle = '#12324a';
   ctx.beginPath();
@@ -444,6 +471,15 @@ export function drawPlane(ctx, state) {
   ctx.fillStyle = '#f59e0b';
   ctx.fillRect(-86, -18, 8, 20);
   ctx.fillRect(78, -18, 8, 20);
+  // Wingtip navigation lights: red port, green starboard.
+  ctx.fillStyle = '#ff4d4d';
+  ctx.beginPath();
+  ctx.arc(-86, -8, 4, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#39e6a3';
+  ctx.beginPath();
+  ctx.arc(86, -8, 4, 0, Math.PI * 2);
+  ctx.fill();
   // Floats.
   ctx.fillStyle = '#334155';
   ctx.beginPath();

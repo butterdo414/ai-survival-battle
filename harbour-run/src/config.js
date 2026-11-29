@@ -13,9 +13,9 @@ export const PLANE = {
   stallSpeed: 27,
   accel: 14,           // m/s^2 towards throttle target
   drag: 0.35,
-  rollRate: 1.9,       // rad/s at full input
-  maxRoll: 1.05,
-  pitchRate: 0.85,
+  rollRate: 1.25,      // rad/s at full input (was 1.9 — too twitchy)
+  maxRoll: 0.9,
+  pitchRate: 0.55,     // was 0.85 — too twitchy
   maxPitchUp: 0.42,
   maxPitchDown: -0.38,
   turnFactor: 0.62,    // heading rate per radian of roll

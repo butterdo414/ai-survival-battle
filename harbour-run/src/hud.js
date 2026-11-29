@@ -1,6 +1,6 @@
 // Harbour Run — HUD and full-screen states, all drawn on the canvas so
 // they show up in screenshots: title, pause, crash, landing and game over.
-import { VIEW, COLOURS, COURSE } from './config.js';
+import { VIEW, COLOURS, COURSE, RUNWAY } from './config.js';
 import { clamp, angleDelta } from './random.js';
 
 const W = VIEW.width;
@@ -26,7 +26,21 @@ function headingDeg(heading) {
   return Math.round(((heading * 180) / Math.PI % 360 + 360) % 360);
 }
 
-function drawCompass(ctx, x, y, w, heading) {
+// Bearing and distance to the runway threshold (z = 300), for the return leg.
+function runwayGuide(state) {
+  const dx = RUNWAY.x - state.x;
+  const dz = 300 - state.z;
+  const dist = Math.hypot(dx, dz);
+  const targetHeading = Math.atan2(dx, dz);
+  return { dist, delta: angleDelta(state.heading, targetHeading), targetHeading };
+}
+
+function runwayMarkerDeg(state) {
+  if (state.mode !== 'FLYING' || state.ringIndex < COURSE.ringCount) return null;
+  return headingDeg(runwayGuide(state).targetHeading);
+}
+
+function drawCompass(ctx, x, y, w, heading, markerDeg) {
   ctx.save();
   ctx.beginPath();
   ctx.rect(x, y, w, 26);
@@ -42,6 +56,21 @@ function drawCompass(ctx, x, y, w, heading) {
     const label = norm === 0 ? 'N' : norm === 90 ? 'E' : norm === 180 ? 'S' : norm === 270 ? 'W' : String(norm);
     ctx.fillText(label, px, y + 18);
     ctx.fillRect(px, y + 21, 1, 4);
+  }
+  // Runway bearing marker (green diamond) once the rings are done.
+  if (markerDeg !== null && markerDeg !== undefined) {
+    const d = ((markerDeg - deg + 540) % 360) - 180;
+    if (Math.abs(d) <= 60) {
+      const px = x + w / 2 + (d / 60) * (w / 2);
+      ctx.fillStyle = COLOURS.hudGreen;
+      ctx.beginPath();
+      ctx.moveTo(px, y + 4);
+      ctx.lineTo(px + 5, y + 13);
+      ctx.lineTo(px, y + 22);
+      ctx.lineTo(px - 5, y + 13);
+      ctx.closePath();
+      ctx.fill();
+    }
   }
   ctx.restore();
   ctx.fillStyle = COLOURS.hudAmber;
@@ -70,7 +99,24 @@ export function drawHUD(ctx, state) {
   ctx.fillText(`${kts} kts`, 84, 36);
   ctx.fillText(`${altFt} ft`, 84, 64);
   ctx.fillText(`${String(headingDeg(state.heading)).padStart(3, '0')}°`, 84, 92);
-  drawCompass(ctx, 30, 116, 222, state.heading);
+  drawCompass(ctx, 30, 116, 222, state.heading, runwayMarkerDeg(state));
+
+  // Runway guidance after all rings: persistent arrow + distance, so the
+  // return leg is never a blind hunt for the strip.
+  if (state.mode === 'FLYING' && state.ringIndex >= COURSE.ringCount) {
+    const guide = runwayGuide(state);
+    if (guide) {
+      const distText = guide.dist >= 1000 ? `${(guide.dist / 1000).toFixed(1)} km` : `${Math.round(guide.dist)} m`;
+      const arrow = Math.abs(guide.delta) < 0.12 ? '▲ 直去' : guide.delta > 0 ? '➜ 右轉' : '⬅ 左轉';
+      const text = `🛬 跑道 RUNWAY　${distText}　${arrow}`;
+      ctx.font = 'bold 20px system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      const tw = ctx.measureText(text).width;
+      panel(ctx, W / 2 - tw / 2 - 16, 14, tw + 32, 44);
+      ctx.fillStyle = COLOURS.hudGreen;
+      ctx.fillText(text, W / 2, 44);
+    }
+  }
 
   // Top-right: score, rings, time.
   panel(ctx, W - 266, 14, 250, 96);
@@ -166,6 +212,7 @@ export function drawTitle(ctx) {
   bigTitle(ctx, 'Butter Airways · Hong Kong', 240, COLOURS.hudInk, 28);
   lines(ctx, [
     '黃昏維港上空，穿過 8 個光環，返嚟跑道降落。',
+    '穿晒 8 個光環後，跟住綠色光柱同 HUD 箭咀返跑道降落。',
     '← → / A D 傾側　↑ ↓ 俯仰　W / S 油門　C 駕駛艙視角',
     '滑鼠都可以操控　P 暫停　M 靜音　R 重開',
     '',
