@@ -31,7 +31,7 @@ function buildChips() {
     b.addEventListener("click", () => {
       state.cat = c;
       buildChips();
-      render();
+      renderList();
     });
     els.chips.appendChild(b);
   }
