@@ -1,0 +1,182 @@
+/* Butter's Receipt Generator — programmatic SEO hub.
+   Warm retro Hong Kong cha chaan teng style. One stylesheet for all 5 pages. */
+
+:root {
+  --bg: #FFF9F0;
+  --bg-soft: #FFF3DF;
+  --card: #FFFFFF;
+  --text: #2B2118;
+  --muted: #7A6A58;
+  --accent: #B03A2E;
+  --accent-soft: #F6E3DE;
+  --border: #EADFCB;
+  --shadow: 0 6px 24px rgba(43, 33, 24, .08);
+  --serif: 'Domine', Georgia, 'Times New Roman', serif;
+  --sans: 'Inter', -apple-system, 'Segoe UI', 'PingFang HK', 'Microsoft JhengHei', sans-serif;
+  --mono: 'Courier New', Courier, monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  line-height: 1.7;
+  -webkit-text-size-adjust: 100%;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+img { display: block; max-width: 100%; }
+
+.wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+
+/* ---------- header ---------- */
+header.top { border-bottom: 1px solid var(--border); background: var(--bg); }
+.top-inner {
+  max-width: 860px; margin: 0 auto; padding: 16px 20px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+}
+.brand { font-family: var(--serif); font-weight: 700; font-size: 20px; color: var(--text); }
+.brand em { font-style: normal; color: var(--accent); }
+.brand:hover { text-decoration: none; }
+nav.main { display: flex; gap: 4px; flex-wrap: wrap; }
+nav.main a {
+  color: var(--muted); font-size: 14px; padding: 6px 10px; border-radius: 999px;
+}
+nav.main a:hover { color: var(--accent); background: var(--accent-soft); text-decoration: none; }
+nav.main a.active { color: var(--accent); background: var(--accent-soft); font-weight: 700; }
+
+/* ---------- hero ---------- */
+.hero { text-align: center; padding: 44px 0 8px; }
+.hero .kicker {
+  display: inline-block; background: var(--accent-soft); color: var(--accent);
+  border-radius: 999px; padding: 4px 14px; font-size: 13px; font-weight: 700; margin-bottom: 16px;
+}
+.hero h1 {
+  font-family: var(--serif); font-size: clamp(30px, 6vw, 46px);
+  line-height: 1.2; font-weight: 700;
+}
+.hero h1 em { font-style: normal; color: var(--accent); }
+.hero .lede { margin-top: 14px; font-size: clamp(16px, 3vw, 19px); color: var(--muted); max-width: 640px; margin-left: auto; margin-right: auto; }
+
+/* ---------- CTA ---------- */
+.cta { text-align: center; margin: 28px 0; }
+.btn {
+  display: inline-block; background: var(--accent); color: #fff !important;
+  border-radius: 12px; padding: 14px 28px; font-size: 17px; font-weight: 700;
+}
+.btn:hover { filter: brightness(1.08); text-decoration: none; }
+.btn.small { padding: 10px 18px; font-size: 15px; }
+.cta .price-note { margin-top: 10px; font-size: 14px; color: var(--muted); }
+.cta .price-note b { color: var(--text); }
+
+/* ---------- sections ---------- */
+section { padding: 30px 0 6px; }
+h2 {
+  font-family: var(--serif); font-size: clamp(22px, 4vw, 28px);
+  font-weight: 700; margin-bottom: 10px; line-height: 1.35;
+}
+h3 { font-family: var(--serif); font-size: 19px; margin: 18px 0 6px; }
+p { margin-bottom: 12px; }
+.lede { font-size: 17px; color: var(--muted); }
+ul, ol { margin: 0 0 14px 22px; }
+li { margin: 5px 0; }
+strong { color: var(--text); }
+
+/* ---------- sample receipt ---------- */
+.receipt-wrap { display: flex; justify-content: center; margin: 22px 0; }
+.receipt {
+  background: #fff; width: 340px; max-width: 100%;
+  padding: 22px 20px 18px; font-family: var(--mono); font-size: 14px; line-height: 1.55;
+  color: #2b2118; box-shadow: var(--shadow); border: 1px solid var(--border);
+  position: relative;
+}
+.receipt::before, .receipt::after {
+  content: ""; position: absolute; left: 0; right: 0; height: 8px;
+  background: radial-gradient(circle at 8px 0, transparent 6px, #fff 6.5px);
+  background-size: 16px 8px; background-repeat: repeat-x;
+}
+.receipt::before { top: -8px; transform: rotate(180deg); }
+.receipt::after { bottom: -8px; }
+.receipt .r-head { text-align: center; margin-bottom: 8px; }
+.receipt .r-head .r-name { font-family: var(--serif); font-size: 19px; font-weight: 700; letter-spacing: 1px; }
+.receipt .r-head .r-sub { font-size: 12px; color: #7a6a58; }
+.receipt .r-line { border-top: 1px dashed #b9a98f; margin: 8px 0; }
+.receipt .r-row { display: flex; justify-content: space-between; gap: 12px; }
+.receipt .r-row .r-item { text-align: left; }
+.receipt .r-row .r-price { text-align: right; white-space: nowrap; }
+.receipt .r-total { display: flex; justify-content: space-between; font-weight: 700; font-size: 15px; }
+.receipt .r-foot { text-align: center; margin-top: 8px; font-size: 13px; }
+.receipt .r-foot .r-thanks { font-family: var(--serif); font-size: 16px; font-weight: 700; }
+.receipt-caption { text-align: center; font-size: 13px; color: var(--muted); margin-top: 6px; }
+
+/* ---------- cards / grids ---------- */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; margin: 16px 0; }
+.card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+  padding: 20px; box-shadow: var(--shadow);
+}
+.card h3 { margin-top: 0; }
+.card p { font-size: 15px; color: var(--muted); margin-bottom: 0; }
+.card p b { color: var(--text); }
+
+/* ---------- comparison table ---------- */
+table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 15px; }
+th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+th { background: var(--bg-soft); font-family: var(--serif); }
+td:first-child { font-weight: 700; }
+
+/* ---------- steps ---------- */
+.steps { counter-reset: step; list-style: none; margin-left: 0; }
+.steps li {
+  counter-increment: step; position: relative; padding-left: 46px; margin: 14px 0;
+}
+.steps li::before {
+  content: counter(step); position: absolute; left: 0; top: 0;
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--accent); color: #fff; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; font-size: 15px;
+}
+.steps li b { display: block; }
+
+/* ---------- FAQ ---------- */
+.faq { margin: 10px 0; }
+.faq details {
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+  padding: 14px 18px; margin: 10px 0;
+}
+.faq summary { font-weight: 700; cursor: pointer; font-family: var(--serif); font-size: 16px; }
+.faq summary:hover { color: var(--accent); }
+.faq p { margin: 8px 0 0; font-size: 15px; color: var(--muted); }
+.faq p b { color: var(--text); }
+
+/* ---------- related pages ---------- */
+.related { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 16px; padding: 22px; margin: 26px 0; }
+.related h2 { margin-bottom: 4px; }
+.related ul { margin: 8px 0 0 18px; }
+.related li { margin: 8px 0; }
+.related li a { font-weight: 700; }
+.related li span { color: var(--muted); font-size: 14px; }
+
+/* ---------- breadcrumbs ---------- */
+.crumbs { font-size: 13px; color: var(--muted); padding-top: 20px; }
+.crumbs a { color: var(--muted); }
+.crumbs a:hover { color: var(--accent); }
+
+/* ---------- footer ---------- */
+footer { margin-top: 48px; border-top: 1px solid var(--border); padding: 26px 0 40px; text-align: center; color: var(--muted); font-size: 13px; }
+footer p { margin-bottom: 6px; }
+footer a { color: var(--muted); }
+footer a:hover { color: var(--accent); }
+
+/* ---------- responsive ---------- */
+@media (max-width: 640px) {
+  .hero { padding: 32px 0 4px; }
+  .top-inner { justify-content: center; text-align: center; }
+  nav.main { justify-content: center; }
+  .receipt { width: 100%; }
+  table { font-size: 14px; }
+  th, td { padding: 8px; }
+}
